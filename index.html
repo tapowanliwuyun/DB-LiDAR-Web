@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DB-LiDAR | Dual-Branch Neural Gaussian for LiDAR Re-simulation in Dynamic Driving Scenes</title>
+  <meta name="description" content="DB-LiDAR synthesizes LiDAR scans from new viewpoints in dynamic driving scenes, modeling geometry, intensity, and ray-drop.">
+  <link rel="icon" href="assets/scan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/scan.svg" alt="" width="36" height="36">DB-LiDAR</a>
+      <div class="sections">
+        <a href="#overview">Overview</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#results">Results</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>
+        <span class="name"><span>DB</span>-LiDAR</span>
+        Dual-Branch Neural Gaussian for LiDAR <span class="term">Re-simulation</span> in Dynamic Driving Scenes
+      </h1>
+      <div class="resources">
+        <a id="paper" role="link" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5Z"/>
+            <path d="M13.5 3v5.5H19M8.5 13h7m-7 4H14"/>
+          </svg>
+          Paper
+        </a>
+        <a id="code" role="link" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.15c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.05 11.05 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+          </svg>
+          Code
+        </a>
+      </div>
+    </div>
+
+    <section id="overview" class="wrap">
+      <h2>Method Overview</h2>
+      <figure>
+        <a class="figure" href="assets/overview.webp" aria-label="Enlarge the DB-LiDAR framework diagram">
+          <img src="assets/overview.webp" width="4158" height="1897" fetchpriority="high"
+               alt="The pipeline separates background and moving objects, builds a Gaussian scene graph, and renders range views by laser beam splatting.">
+        </a>
+        <figcaption>
+          DB-LiDAR separates each driving sequence into a static background and moving objects.
+          One branch models how the sensor measures a surface, while the other models how the surface responds.
+          Together they predict return intensity and whether a laser beam returns a point.
+          A deformation field captures motion such as a pedestrian’s stride along a tracked path.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="abstract">
+      <div class="wrap prose">
+        <h2>Abstract</h2>
+        <p>High-fidelity LiDAR re-simulation enables the flexible synthesis of LiDAR data from novel viewpoints based on collected real-world driving datasets, which is important for test data augmentation in autonomous driving and the transfer-oriented retraining of end-to-end models. However, due to the active sensing nature of LiDAR, realistic point-cloud synthesis must jointly model geometry, intensity, and ray-drop. Moreover, in the presence of non-rigid dynamic objects, the synthesized results often suffer from ghosting artifacts and local geometric inconsistencies.</p>
+        <p>In this paper, we propose <strong>DB-LiDAR</strong>, a LiDAR novel-view synthesis framework based on Gaussian representation for LiDAR re-simulation in dynamic driving scenes. To improve LiDAR attribute synthesis, we introduce a Dual-Branch Neural Gaussian Representation that separately models measurement-condition effects and scene-conditioned responses for intensity and ray-drop. We further propose LiDAR Adaptive Density Control to adjust anchor-wise densification and pruning according to range and incidence geometry.</p>
+        <p>For dynamic reconstruction, an Instance-Conditioned Deformation Field models non-rigid motion on top of rigid instance trajectories, while Spatiotemporal Consistency Regularization constrains temporal smoothness, spatial coherence, and cross-frame geometric alignment. Experiments on the Waymo Open Dataset and KITTI-360 demonstrate improved reconstruction fidelity while maintaining efficient training and rendering.</p>
+      </div>
+    </section>
+
+    <section id="results" class="wrap">
+      <h2>Experimental Results</h2>
+      <div class="switcher" role="group" aria-label="Choose an experiment" hidden>
+        <button aria-controls="dynamic" aria-pressed="true">Dynamic scenes</button>
+        <button aria-controls="static" aria-pressed="false">Static scenes</button>
+        <button aria-controls="resimulation" aria-pressed="false">Re-simulation</button>
+      </div>
+      <figure id="dynamic">
+        <a class="figure" href="assets/dynamic.webp" aria-label="Enlarge the dynamic scene comparison">
+          <img src="assets/dynamic.webp" width="5180" height="2054" loading="lazy"
+               alt="Two Waymo scenes with ground truth, GS-LiDAR, LiDAR-GS, and DB-LiDAR point clouds. Enlargements show moving vehicles and pedestrians.">
+        </a>
+        <figcaption>
+          <strong>Dynamic scenes on Waymo.</strong> Colors encode LiDAR intensity. In each group, compare the ground truth (GT) on the left with DB-LiDAR (Ours) on the right. The highlighted regions show how DB-LiDAR reduces trailing points around moving vehicles and pedestrians.
+        </figcaption>
+      </figure>
+      <figure id="static">
+        <a class="figure" href="assets/static.webp" aria-label="Enlarge the static scene comparison">
+          <img src="assets/static.webp" width="3856" height="1861" loading="lazy"
+               alt="Static scene point clouds for ground truth, GS-LiDAR, LiDAR-GS, and DB-LiDAR, with details of the road and roadside structures.">
+        </a>
+        <figcaption>
+          <strong>Static scenes on Waymo.</strong> The close-ups show gaps in the road surface and along roadside structures. DB-LiDAR (Ours) recovers more continuous scan lines in these regions than GS-LiDAR and LiDAR-GS.
+        </figcaption>
+      </figure>
+      <figure id="resimulation">
+        <a class="figure" href="assets/resimulation.webp" aria-label="Enlarge the LiDAR re-simulation examples">
+          <img src="assets/resimulation.webp" width="4208" height="1097" loading="lazy"
+               alt="A 64-beam rendering, a rendering after moving a vehicle, and a 32-beam rendering of the same scene.">
+        </a>
+        <figcaption>
+          <strong>Controllable re-simulation.</strong> The left panel shows a 64-beam scan. In the middle, a vehicle changes position within the red box. The right panel shows how the same road appears with a 32-beam sensor.
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Website adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> and
+        <a href="https://github.com/segs-slam/segs-slam.github.io">SEGS-SLAM</a> under
+        <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <a class="back" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog aria-label="Enlarged figure">
+    <div class="tools">
+      <button class="zoom">Zoom in</button>
+      <button class="close" aria-label="Close figure" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="viewport" tabindex="0" role="region" aria-label="Figure detail"></div>
+  </dialog>
+</body>
+</html>
